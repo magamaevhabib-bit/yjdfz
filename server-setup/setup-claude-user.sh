@@ -20,8 +20,10 @@ set -euo pipefail
 CLAUDE_USER="claude"
 
 # Публичный SSH-ключ ноутбука (laptop -> server).
-# Уже подставлен. Если сменишь ключ — замени строку ниже.
-CLAUDE_PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMEh9qGg7hrmE7/qAHNemGiE/4g3/40dB9dO45xw0fQn habib-laptop-to-servers"
+# Можно передать через переменную окружения CLAUDE_PUBKEY при запуске:
+#     CLAUDE_PUBKEY="ssh-ed25519 AAAA... comment" sudo -E bash setup-claude-user.sh
+# Если не передан — используется вшитый ниже ключ по умолчанию.
+CLAUDE_PUBKEY="${CLAUDE_PUBKEY:-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMEh9qGg7hrmE7/qAHNemGiE/4g3/40dB9dO45xw0fQn habib-laptop-to-servers}"
 
 # Режим sudo:
 #   limited — только операционные команды (установка пакетов, сервисы,
